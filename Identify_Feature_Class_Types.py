@@ -22,10 +22,12 @@ object3D_feature_class = []
 # New File Geodatabases' name based on the type of feature class
 point_FGDB = "points.gdb"
 line_FGDB = "lines.gdb"
+polygon_FGDB = "polygons.gdb"
 annotation_FGDB = "annotations.gdb"
-line_FGDB = "lines.gdb"
+dimension_FGDB = "dimensions.gdb"
 multipoint_FGDB = "multipoints.gdb"
 multipatch_FGDB = "multipatches.gdb"
+object3D_FGDB = "objects3D.gdb"
 
 #Traverse the workspace(geodatabase)
 walk = arcpy.da.Walk(datatype="FeatureClass")
@@ -45,8 +47,15 @@ for dirpath, dirnames, filenames in walk:
             multipatch_feature_classes.append(feature_class)    
 
 if point_feature_classes:
-    arcpy.management.CreateFileGDB(out_folder_path, point_FGDB)
-    arcpy.conversion.FeatureClassToGeodatabase(point_feature_classes, os.path.join(out_folder_path, point_FGDB))
+    try:
+        arcpy.management.CreateFileGDB(out_folder_path, point_FGDB)
+        arcpy.conversion.FeatureClassToGeodatabase(point_feature_classes, os.path.join(out_folder_path, point_FGDB))
+
+        arcpy.AddMessage("Create File Geodatabase completed successfully.")
+
+    except arcpy.ExecuteError:
+        arcpy.AddError("Create File Geodatabase failed.")
+        arcpy.AddError(arcpy.GetMessages(2))
 
 if line_feature_classes:
     arcpy.management.CreateFileGDB(out_folder_path, line_FGDB)
