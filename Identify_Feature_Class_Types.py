@@ -1,11 +1,17 @@
-# Import modules
+# Configure envionrment
 import os
 import sys
 import arcpy
+from arcgis.gis import GIS
+from pathlib import Path
+from zipfile import ZipFile
 
 # Set workspace
 arcpy.env.workspace = r""
 out_folder_path = r""
+
+# Connect to Portal
+gis = GIS()
 
 # Create empty list for all types of feature class
 point_feature_classes = []
@@ -29,6 +35,13 @@ object3D_FGDB = "objects3D.gdb"
 
 # Set up a variable to count the number of feature classes
 count = 0
+
+# Search for the sample geodatabase shared with the organization
+sample_FGDB = gis.content.search(
+    query="title:Spys_Feature_Classes_gdb",
+    item_type = "File Geodatabase",
+    max_items = 5
+    )
 
 # Traverse the workspace(geodatabase)
 walk = arcpy.da.Walk(datatype="FeatureClass")
