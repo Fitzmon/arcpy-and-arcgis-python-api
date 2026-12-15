@@ -5,8 +5,6 @@ import arcpy
 
 # Set workspace
 arcpy.env.workspace = r""
-
-
 out_folder_path = r""
 
 # Create empty list for all types of feature class
@@ -17,7 +15,7 @@ annotation_feature_class = []
 dimension_feature_class = []
 multipoint_feature_classes = []
 multipatch_feature_classes = []
-object3D_feature_class = []
+object3D_feature_classes = []
 
 # New File Geodatabases' name based on the type of feature class
 point_FGDB = "points.gdb"
@@ -29,12 +27,18 @@ multipoint_FGDB = "multipoints.gdb"
 multipatch_FGDB = "multipatches.gdb"
 object3D_FGDB = "objects3D.gdb"
 
-#Traverse the workspace(geodatabase)
+# Set up a variable to count the number of feature classes
+count = 0
+
+# Traverse the workspace(geodatabase)
 walk = arcpy.da.Walk(datatype="FeatureClass")
+
+# Categorize feature classes into corresponding lists
 for dirpath, dirnames, filenames in walk:
     for filename in filenames:
         feature_class = os.path.join(dirpath, filename)
         desc = arcpy.Describe(feature_class)
+        count += 1
         if desc.shapeType == "Polygon":
             polygon_feature_classes.append(feature_class)
         elif desc.shapeType == "Polyline":
